@@ -57,8 +57,7 @@
      "A face or edge the 3D view does not show (off-screen, hidden, or its document's 3D view not in front) is still lit, but comes back in missing with that reason, and the callout says how to see it (Fit all, turn the view)",
      "A menu path on macOS, whose menubar cannot be drawn over, is put into the callout as words",
      "Only a tree target fixes the window itself",
-     "When nothing is ringed (shown is empty), any words for the targets are in the callout.",
-     "ms is 500 to 120000 ms"
+     "When nothing is ringed (shown is empty), any words for the targets are in the callout."
     ],
     "returns": {
      "shown": {
@@ -164,8 +163,7 @@
        "the last part of an id when only one ends so",
        "{id: \"inline.x\", title, steps}, 30 steps at most",
        "setup {after: <id of the batch before>}"
-      ],
-      "max": 30
+      ]
      },
      "mode": {
       "means": "start's mode: demo or guided; with another action, switches mode",
