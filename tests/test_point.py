@@ -715,7 +715,7 @@ class WithAgentLink(unittest.TestCase):
         self.assertEqual(tooldata.check(doc), [])
         self.assertEqual(set(doc["entries"]), {"tutor_point", "tutor", "tutor_watch"})
         # No length budget any more (the hardening pass, 16 Nov 2026: a
-        # description says the inputs, the traps and the reply in full; the
+        # card says the inputs, the traps and the reply in full, as records; the
         # tools are found through tool_groups' index, so the group costs one
         # row until it is asked for). Each says what its reply holds and
         # carries search words.
@@ -726,7 +726,10 @@ class WithAgentLink(unittest.TestCase):
         self.assertFalse(d["changes"])
         for name, e in doc["entries"].items():
             self.assertIn("words", e, name)
-            self.assertTrue("The reply" in e["description"] or "The answer" in e["description"], name)
+            # The reply is a card record now: one typed field per answer key.
+            self.assertIsInstance(e["card"], dict, name)
+            self.assertTrue(e["card"].get("does"), name)
+            self.assertTrue(e["card"].get("returns"), name)
 
     def test_family_declares_no_echo_and_is_not_lean(self):
         import importlib
