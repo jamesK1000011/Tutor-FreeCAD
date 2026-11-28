@@ -10,7 +10,6 @@
     "inputNotes": {
      "targets": {
       "means": "What to ring, in order (badge 1, 2, ...); 6 at most, each an object with one kind",
-      "max": 6,
       "forms": [
        "{cmd: \"PartDesign_Pad\"}: a command's toolbar button",
        "{menu: \"PartDesign_Pad\"}: its menu path (or the menu titles in order as a list)",
@@ -32,9 +31,7 @@
      },
      "ms": {
       "means": "Gone after this long; left out: until the next call",
-      "unit": "ms",
-      "min": 500,
-      "max": 120000
+      "unit": "ms"
      },
      "clear": {
       "means": "false keeps the earlier highlights and adds to them",
@@ -60,7 +57,8 @@
      "A face or edge the 3D view does not show (off-screen, hidden, or its document's 3D view not in front) is still lit, but comes back in missing with that reason, and the callout says how to see it (Fit all, turn the view)",
      "A menu path on macOS, whose menubar cannot be drawn over, is put into the callout as words",
      "Only a tree target fixes the window itself",
-     "When nothing is ringed (shown is empty), any words for the targets are in the callout."
+     "When nothing is ringed (shown is empty), any words for the targets are in the callout.",
+     "ms is 500 to 120000 ms"
     ],
     "returns": {
      "shown": {
@@ -81,11 +79,14 @@
      "callout_why": {
       "means": "Why the callout is as it is"
      },
-     "note": {
-      "means": "{reason, ...} where a shown target is: inButtonMenu | behindOverflow | behindOverflowMenu | menuNative | alreadyActive | byLabel | notLit{items} | tabNotInFront{tab} | folded{in}"
+     "shown.note": {
+      "means": "{reason, ...} on a shown record: inButtonMenu | behindOverflow | behindOverflowMenu | menuNative | alreadyActive | byLabel | notLit{items} | tabNotInFront{tab} | folded{in}"
      },
-     "why": {
-      "means": "{reason, ...} why a target is not shown: notFound{error} | noCommand{command} | toolbarHidden{workbench} | toolbarCovered | noToolbarButton | notInMenu{command, workbench} | noMenuItem{item, path, needsWorkbench} | macMenubar | notInstalled{workbench} | selector{state} | noTaskDialog | notInTaskDialog{what} | inTaskDialog{state} | noTasksPanel | unbound{ref} | noObject{ref} | notInModelTab | noModelTree | notInTree{object} | rowState{state} | noFace | noEdge | noSuch{ref, what} | noPanel{panel} | panelState{panel, state} | view3dOnly | no3dView | view3d{state} | noAddon{ext} | noOverlay | hidden{state} | nothingLit | litNotSeen{unseen} | other{detail}"
+     "missing.why": {
+      "means": "{reason, ...} on a missing record: notFound{error} | noCommand{command} | toolbarHidden{workbench} | toolbarCovered | noToolbarButton | notInMenu{command, workbench} | noMenuItem{item, path, needsWorkbench} | macMenubar | notInstalled{workbench} | selector{state} | noTaskDialog | notInTaskDialog{what} | inTaskDialog{state} | noTasksPanel | unbound{ref} | noObject{ref} | notInModelTab | noModelTree | notInTree{object} | rowState{state} | noFace | noEdge | noSuch{ref, what} | noPanel{panel} | panelState{panel, state} | view3dOnly | no3dView | view3d{state} | noAddon{ext} | noOverlay | hidden{state} | nothingLit | litNotSeen{unseen} | other{detail}"
+     },
+     "cleared": {
+      "means": "true when targets was empty and the rings were cleared; nothing else is answered"
      }
     },
     "hints": [
@@ -275,43 +276,43 @@
     ],
     "returns": {
      "lesson": {
-      "means": "The lesson"
+      "means": "The id of the lesson in hand"
      },
      "mode": {
-      "means": "The mode"
+      "means": "demo or guided: how the lesson runs"
      },
      "explain": {
       "means": "Whether the why lines are on"
      },
      "step": {
-      "means": "\"n/m\", or \"done\" at the end"
+      "means": "\"n/m\" while a step is in front, or \"done\" at the end"
      },
      "id": {
-      "means": "The step id"
+      "means": "The id of the step in front"
      },
      "say": {
-      "means": "The step's words"
+      "means": "What the step in front asks of the person"
      },
      "because": {
-      "means": "The why line"
+      "means": "The step's why line, when explain is on or detail is asked"
      },
      "check": {
       "means": "pass | fail | pending, with why"
      },
      "hint": {
-      "means": "The hint rung"
+      "means": "The hint rung reached, 0 to 3"
      },
      "hint_text": {
-      "means": "The hint text"
+      "means": "The words of the hint at that rung; only when hint is above 0"
      },
      "do_it": {
       "means": "true when \"Do it for me\" is on offer"
      },
      "did": {
-      "means": "What was done"
+      "means": "The id of the step that do last ran"
      },
      "document": {
-      "means": "The document"
+      "means": "A note on the lesson's document, at the first step"
      },
      "credit": {
       "means": "Where an adapted lesson comes from, at its first step"
@@ -332,13 +333,13 @@
       "means": "Why the callout is as it is"
      },
      "finished": {
-      "means": "At the end"
+      "means": "\"lesson complete\", when the lesson is done"
      },
      "skipped": {
-      "means": "At the end"
+      "means": "[step ids] the person skipped, when the lesson is done"
      },
      "final": {
-      "means": "step, the last check"
+      "means": "{ step, check, why? }: the last step's check as it stood at the end"
      },
      "remaining": {
       "means": "The steps still to come, with detail: true"
@@ -346,14 +347,33 @@
      "running": {
       "means": "The lesson in hand, in list"
      },
-     "answerLimit": {
-      "means": "The answer is kept under 600 characters; long texts are cut with ..."
-     },
      "targets.doneBefore": {
       "means": "true: the step's check already held, so next goes on"
      },
      "targets.missing": {
       "means": "[{reason: noWindow | notDrawn{error}}] or the tutor_point records"
+     },
+     "why": {
+      "means": "Why the check has not passed, when the check has a reason"
+     },
+     "done_for": {
+      "means": "[step ids] done for the person, when the lesson is done"
+     },
+     "remaining_more": {
+      "means": "How many later steps were cut from remaining to fit the size limit",
+      "unit": "count"
+     },
+     "lessons": {
+      "means": "[{ id, title, minutes, done?, course?, from? }] from action list, at most 12"
+     },
+     "more": {
+      "means": "How many listed lessons were left out of lessons"
+     },
+     "watching": {
+      "means": "true or false: whether watch mode is on, from action watch"
+     },
+     "state": {
+      "means": "The engine state (idle, watch, stopped), when no step is in front"
      }
     },
     "refusalNotes": [
@@ -446,9 +466,7 @@
      },
      "wait": {
       "means": "Seconds to wait for an event after since (0: answer at once)",
-      "unit": "s",
-      "min": 0,
-      "max": 25
+      "unit": "s"
      },
      "until": {
       "means": "any: the first event ends the wait. milestone: only a point where they have finished something does (an object made, a panel closed, a recompute, undo, redo, save, or a question)",
@@ -473,9 +491,6 @@
     "returns": {
      "watching": {
       "means": "Whether watch mode is on"
-     },
-     "say": {
-      "means": "With watching false: a line, and nothing else"
      },
      "events": {
       "means": "40 at most, 1500 characters at most, the newest kept"
